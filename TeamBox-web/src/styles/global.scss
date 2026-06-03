@@ -1,0 +1,98 @@
+// ========================================
+// TeamBox 全局样式 & Element Plus 主题覆盖
+// ========================================
+
+$color-primary: #3370FF;
+$color-primary-hover: #2A5FD9;
+$color-danger: #F54D4D;
+$color-danger-hover: #D93A3A;
+$color-bg: #f5f6f8;
+$color-bg-white: #ffffff;
+$color-text-primary: #1f2329;
+$color-text-secondary: #646a73;
+$color-text-tertiary: #8f959e;
+$color-border: #e5e6eb;
+
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #5c8aff;
+  --el-color-primary-dark-2: #{$color-primary-hover};
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --el-bg-color: #{$color-bg};
+  --el-bg-color-overlay: #{$color-bg-white};
+  --el-text-color-primary: #{$color-text-primary};
+  --el-text-color-secondary: #{$color-text-secondary};
+  --el-border-color: #{$color-border};
+  --el-box-shadow-light: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #app {
+  width: 100%; height: 100%;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px; color: $color-text-primary; background-color: $color-bg;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: $color-primary; text-decoration: none; }
+
+// --- 卡片 ---
+.card {
+  background: $color-bg-white; border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-2px); }
+}
+
+// --- 按钮 ---
+.el-button {
+  border-radius: 8px; font-weight: 500; transition: all 0.2s ease;
+  &--primary { background: $color-primary; border-color: $color-primary;
+    &:hover { background: $color-primary-hover; border-color: $color-primary-hover; transform: translateY(-1px); box-shadow: 0 2px 8px rgba(51,112,255,0.3); }
+  }
+  &--danger { background: $color-danger; border-color: $color-danger;
+    &:hover { background: $color-danger-hover; border-color: $color-danger-hover; }
+  }
+}
+
+// --- 对话框 ---
+.el-dialog { border-radius: 12px;
+  .el-dialog__header { padding: 20px 24px 0; font-size: 16px; font-weight: 600; }
+  .el-dialog__body { padding: 20px 24px; font-size: 14px; }
+  .el-dialog__footer { padding: 12px 24px; background: #fafbfc; border-radius: 0 0 12px 12px; }
+}
+
+// --- 输入框 ---
+.el-input__wrapper { border-radius: 8px !important; box-shadow: 0 0 0 1px $color-border inset !important; transition: box-shadow 0.2s ease;
+  &:hover { box-shadow: 0 0 0 1px $color-text-tertiary inset !important; }
+}
+.el-input.is-focus .el-input__wrapper { box-shadow: 0 0 0 1px $color-primary inset !important; }
+
+// --- 分页动画 ---
+.page-enter-active, .page-leave-active { transition: opacity 0.15s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+// --- 滚动条 ---
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d3d5da; border-radius: 3px;
+  &:hover { background: #b3b6bb; }
+}
+
+// --- 骨架屏 ---
+.el-skeleton { padding: 8px; }
+
+// --- 响应式 ---
+@media (max-width: 1024px) {
+  .sidebar { width: 64px !important; min-width: 64px !important;
+    .sb-brand-text, .sb-nav-label, .sb-space-name, .sb-user-name, .sb-create-btn span, .sb-spaces-header,
+    .sb-user-actions { display: none !important; }
+    .sb-create-btn { padding: 0 !important; justify-content: center !important; }
+  }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none !important; }
+}

@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: Teambox-server
+
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/teambox?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+
+# 服务器端口
+server:
+  port: 8080
+
+# MyBatis-Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Knife4j配置
+knife4j:
+  enable: true
+
+# JWT 配置
+jwt:
+  secret: VGVhbUJveC1KV1QtU2VjcmV0LUtleS0yMDI2LUZvci1IUzI1Ni1TaWduaW5nLUFuZC1WZXJpZmljYXRpb24=
+  expiration: 86400000
+
+# MinIO配置（占位）
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: teambox

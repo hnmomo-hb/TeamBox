@@ -1,0 +1,22 @@
+# ====================================
+# TeamBox 项目根 .gitignore
+# ====================================
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temp files
+*.tmp
+*.temp
+.claude/
